@@ -53,9 +53,20 @@ public class HashedSessionIdConverter extends AccessConverter {
         DIGEST.remove();
     }
 
-    // ハッシュ化してHEX形式で出力する
+    /// ハッシュ化してHEX形式で出力する
     private String hash(String sessionId) {
-        byte[] hash = DIGEST.get().digest(sessionId.getBytes(StandardCharsets.UTF_8));
+        MessageDigest digest = DIGEST.get();
+        if (digest == null) {
+            return maskSessionIdWithFallback(sessionId);
+        }
+        byte[] hash = digest.digest(sessionId.getBytes(StandardCharsets.UTF_8));
         return HEX_FORMAT.formatHex(hash);
     }
+
+    /// ハッシュ化に失敗した場合は、セッションIDの先頭4文字を残してマスクする
+    private String maskSessionIdWithFallback(String sessionId) {
+        return "[HASH_FAILED]" + sessionId.substring(0, Math.min(4, sessionId.length()))
+            + "****";
+    }
+
 }
