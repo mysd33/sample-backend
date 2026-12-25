@@ -1,0 +1,20 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="SampleBackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="KEYCLOAK_CLIENT_ID" value="sample-backend-oidc" />
+      <env name="KEYCLOAK_CLIENT_SECRET" value="gOcJHgXQCsj40hlarpEmOTwbrTC7A9kob1i48n1jnZpqNVqZUwHWhyedyhx6Xj03z5dQaNqmJz7Zi9q3fk9oZp" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="sample-backend" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.backend.SampleBackendApplication" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="com.example.backend.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
